@@ -2,7 +2,7 @@
 
 **Roll a level. Then play it.** ModNRoll is a free level editor for Windows. It builds a complete shooter level in front of you and opens it in a free game.
 
-[Download](https://github.com/aminnmontazeri/modnroll/releases/latest) | [Discord](https://discord.gg/hFaNgJrStx)
+[Download for Windows](https://github.com/aminnmontazeri/modnroll/releases/download/v0.6.3/ModNRoll-0.6.3.zip) | [What is new](https://github.com/aminnmontazeri/modnroll/releases/latest) | [Discord](https://discord.gg/hFaNgJrStx)
 
 > Early version, for Windows 10 or 11 (64 bit). Expect bugs, and please tell me about them.
 
@@ -17,7 +17,7 @@
 
 ## How to start
 
-1. Download the newest **ModNRoll zip** from the [releases](https://github.com/aminnmontazeri/modnroll/releases/latest). The `-update.zip` and `latest.json` are for the editor itself.
+1. [Download ModNRoll](https://github.com/aminnmontazeri/modnroll/releases/download/v0.6.3/ModNRoll-0.6.3.zip) (one zip file, 54 MB).
 2. Right-click it and choose **Extract All**.
 3. Double-click **Start ModNRoll**. The first start asks to download the free game (131 MB).
 
