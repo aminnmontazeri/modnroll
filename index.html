@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModNRoll: roll a level, then play it</title>
+<meta name="description" content="A free level editor for Windows that builds complete shooter levels and plays them in a free game.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Saira;font-weight:700;src:url(fonts/SairaCondensed-700-latin.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:400 600;src:url(fonts/IBMPlexSans-400-500-600-latin.woff2) format("woff2")}
+:root{--bg:#1d1b18;--box:#26241f;--line:#3b372f;--ink:#f4efe4;--text:#d5cfc1;--muted:#a49d8e;--gold:#e3b04b;--green:#3f8f5e;--green2:#2a6441;--blue:#2e63b8;--blue2:#1f4582;--orange:#e2572b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Plex,system-ui,sans-serif}
+main,footer{max-width:1040px;margin:auto;padding:0 20px}
+img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+a{color:var(--gold)} a:hover{color:var(--ink)}
+h1,h2,h3,.b{font-family:Saira,Impact,sans-serif;font-weight:700;color:var(--ink);line-height:1.15}
+h2{font-size:32px;margin:64px 0 18px} h2::before{content:"";display:inline-block;width:14px;height:14px;background:var(--c,var(--gold));margin-right:12px}
+h3{font-size:21px;margin:0 0 6px}
+.top{text-align:center;padding:48px 0 0}
+.word{width:min(464px,100%);fill:var(--ink);shape-rendering:crispEdges} .word .n{fill:var(--gold)}
+h1{font-size:clamp(30px,6vw,46px);margin:26px 0 10px}
+.top p{max-width:620px;margin:0 auto}
+.go{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:28px 0 10px}
+.b{display:inline-block;padding:14px 26px;font-size:21px;text-decoration:none;background:var(--green);box-shadow:0 5px 0 var(--green2)}
+.b.two{background:var(--blue);box-shadow:0 5px 0 var(--blue2)}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)} .b:active{transform:translateY(4px);box-shadow:none}
+.b:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.small{color:var(--muted);font-size:15px}
+.shot{margin:36px 0 0;border:2px solid var(--line)} .shot img{width:100%}
+.cap{color:var(--muted);font-size:15px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+@media (min-width:640px){.four{grid-template-columns:1fr 1fr}}
+.box{background:var(--box);border:2px solid var(--line);border-top:6px solid var(--c);padding:18px 20px} .box p{margin:0}
+.two-up{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;align-items:center}
+ol{padding-left:24px;margin:0} li{margin:0 0 8px}
+details{background:var(--box);border:2px solid var(--line);padding:14px 20px} summary{cursor:pointer;color:var(--ink);font-weight:600} summary:hover{color:var(--gold)}
+details h3{margin:20px 0 6px;color:var(--gold)} details ul{margin:0;padding-left:20px} details span{color:var(--muted)}
+footer{border-top:2px solid var(--line);margin-top:64px;padding-top:22px;padding-bottom:44px;color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){.b:hover,.b:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<svg class="word" viewBox="0 0 58 13" role="img" aria-label="ModNRoll"><path d="M0 2h2v9h-2zM7 2h2v9h-2zM21 2h2v9h-2zM38 2h2v9h-2zM40 2h4v2h-4zM53 2h2v9h-2zM56 2h2v9h-2zM2 3h1v3h-1zM6 3h1v3h-1zM44 3h1v4h-1zM3 4h1v3h-1zM5 4h1v3h-1zM43 4h1v7h-1zM4 5h1v3h-1zM11 5h4v2h-4zM18 5h3v2h-3zM47 5h4v2h-4zM10 6h1v4h-1zM15 6h1v4h-1zM17 6h1v4h-1zM40 6h3v2h-3zM46 6h1v4h-1zM51 6h1v4h-1zM11 7h1v4h-1zM14 7h1v4h-1zM18 7h1v4h-1zM47 7h1v4h-1zM50 7h1v4h-1zM41 8h2v1h-2zM12 9h2v2h-2zM19 9h2v2h-2zM42 9h1v1h-1zM44 9h1v2h-1zM48 9h2v2h-2z"/><path class="n" d="M35 0h1v2h-1zM34 1h1v4h-1zM28 2h2v4h-2zM33 2h1v6h-1zM30 3h1v7h-1zM27 5h1v6h-1zM32 5h1v6h-1zM28 6h1v2h-1zM31 7h1v4h-1zM26 8h1v4h-1zM25 11h1v2h-1z"/></svg>
+<h1>Roll a level. Then play it.</h1>
+<p>A free level editor for Windows. It builds a complete shooter level in front of you, and opens it in a free game.</p>
+<div class="go"><a class="b" href="https://github.com/aminnmontazeri/modnroll/releases/latest">Download for Windows</a><a class="b two" href="https://discord.gg/hFaNgJrStx">Join the Discord</a></div>
+<p class="small">Early version. Windows 10 or 11, 64 bit. Expect bugs, and tell me about them.</p>
+</div>
+<div class="shot"><img src="img/game.png" width="800" height="450" alt="A generated chapel room in the game, with a shotgun, health bar and small map"></div>
+<p class="cap">A level made by the editor, with free content only.</p>
+
+<h2 style="--c:#e2572b">What it does</h2>
+<div class="grid four">
+<div class="box" style="--c:#e2572b"><h3>Mix</h3><p>Pull the lever: a mission, a place, enemies and guns come up, and a new level is built around them.</p></div>
+<div class="box" style="--c:#3f8f5e"><h3>Shape it</h3><p>Lock what you like, paint the plan, move things, and reroll the rest.</p></div>
+<div class="box" style="--c:#2e63b8"><h3>Play and share</h3><p>Play alone or with a friend. A level code is one line of text: paste it, and your friend has your level.</p></div>
+<div class="box" style="--c:#e3b04b"><h3>Mix in your own games</h3><p>Own Quake, Quake II, DOOM, Half-Life, Dusk, Prodeus or Maximum Action? Use their rooms, enemies and guns in your levels.</p></div>
+</div>
+
+<h2 style="--c:#3f8f5e">How to start</h2>
+<div class="two-up">
+<ol>
+<li>Download the file called <b>ModNRoll</b> with the version number. The ones with "update" and "latest" in their name are for the editor itself.</li>
+<li>Right-click it and choose <b>Extract All</b>.</li>
+<li>Double-click <b>Start ModNRoll</b> in the new folder.</li>
+<li>The first start asks to download the free game (131 MB).</li>
+</ol>
+<img src="img/home.png" width="500" height="390" alt="The editor's home screen: a small level, and the buttons Open the editor, Mix it and Play a shared level">
+</div>
+<p>Windows may warn you, because the editor is new and not signed. Choose <b>More info</b>, then <b>Run anyway</b>. The release page has more help.</p>
+
+<h2 style="--c:#b2392a">What it is not</h2>
+<div class="grid">
+<div class="box" style="--c:#3f8f5e"><h3>Not for sale</h3><p>It is free, made by a fan for fans.</p></div>
+<div class="box" style="--c:#e3b04b"><h3>Not official</h3><p>Not made, supported or approved by id Software, Bethesda, ZeniMax, Microsoft or the makers of any other game it can read.</p></div>
+<div class="box" style="--c:#b2392a"><h3>No paid games inside</h3><p>To use a paid game you need your own copy. Its files stay on your computer. Please don't share levels that hold them.</p></div>
+</div>
+
+<h2>Thanks to</h2>
+<details><summary>The free games, tools and sounds in the editor</summary><h3>The game</h3><ul><li><a href="https://github.com/lavenderdotpet/LibreQuake">LibreQuake</a> <span>enemies, guns, sounds, music, textures, game code &middot; BSD, game code GPL-2</span></li><li><a href="https://github.com/andrei-drexler/ironwail">Ironwail</a> <span>runs the game &middot; GPL-2</span></li><li><a href="https://github.com/ericwa/ericw-tools">ericw-tools</a> <span>turns a level into a map &middot; GPL</span></li></ul><h3>Walls and furniture</h3><ul><li><a href="https://freedoom.github.io">Freedoom</a> <span>textures &middot; BSD</span></li><li><a href="https://github.com/Blasphemer/blasphemer">Blasphemer</a> <span>textures &middot; BSD</span></li><li><a href="https://aquilarius.itch.io/aquilariusrt">Aquilarius Retro Textures</a> <span>textures &middot; CC0</span></li><li><a href="https://kaylousberg.itch.io">KayKit</a> <span>furniture, by Kay Lousberg &middot; CC0</span></li><li><a href="https://kenney.nl/assets/mini-dungeon">Kenney</a> <span>furniture &middot; CC0</span></li></ul><h3>Sounds</h3><ul><li><a href="https://freesound.org">Freesound</a> <span>many people &middot; CC0, CC BY</span></li><li><a href="https://archive.org/details/Red_Library_Metal">USC and Sunset Editorial film sounds</a> <span>kept by Craig Smith &middot; CC0</span></li><li><a href="https://github.com/redeclipse/sounds">Red Eclipse</a> <span>voices and machines &middot; CC BY-SA</span></li><li><a href="https://archive.org/details/glitch-mmo-sfx-tiny-speck">Glitch</a> <span>by Tiny Speck &middot; CC0</span></li><li><a href="https://github.com/TeamForbiddenLLC/warfork-free-soundpacks">Warfork</a> <span>beeps, by Caine &middot; CC0</span></li></ul><h3>Under the hood</h3><ul><li><a href="https://www.python.org">Python</a> <span>runs the editor &middot; PSF</span></li><li><a href="https://scipy.org">NumPy, SciPy, Pillow</a> <span>maths and pictures &middot; BSD, MIT-CMU</span></li><li><a href="https://github.com/n0-computer/iroh">iroh</a> <span>Co-op connection, by number 0 &middot; MIT, Apache-2.0</span></li><li><a href="https://github.com/K0lb3/UnityPy">UnityPy</a> <span>reads Unity games you own &middot; MIT</span></li><li><a href="https://fonts.google.com">IBM Plex, Saira, Jersey 25</a> <span>letters &middot; OFL</span></li></ul></details>
+</main>
+<footer>Quake and all other names and trademarks belong to their owners. Is something here yours, and do you want it changed or taken out? Write on the <a href="https://discord.gg/hFaNgJrStx">Discord</a>, and it will be done.</footer>
+</body>
+</html>
