@@ -61,6 +61,7 @@ It looks for a new version once a day and sends nothing about you. You can switc
 | [NumPy, SciPy, Pillow](https://scipy.org) | maths and pictures | BSD, MIT-CMU |
 | [iroh](https://github.com/n0-computer/iroh) | Co-op connection, by number 0 | MIT, Apache-2.0 |
 | [UnityPy](https://github.com/K0lb3/UnityPy) | reads Unity games you own | MIT |
+| [python-fsb5](https://github.com/HearthSim/python-fsb5), [miniaudio](https://github.com/irmen/pyminiaudio) | read the sounds of those games | MIT |
 | [IBM Plex, Saira, Jersey 25](https://fonts.google.com) | letters | OFL |
 
 The licence texts are in the download: in `packs/licences`, and for the Python libraries beside each library. The source of the changed game code (GPL-2) is there too, in `packs`.
